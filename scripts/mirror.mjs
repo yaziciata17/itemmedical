@@ -18,6 +18,9 @@ const ORIGIN = (process.argv[2] || "https://www.itemmedical.com").replace(/\/$/,
 const OUT = path.resolve("site")
 const CDN = "https://framerusercontent.com"
 const LOCAL = "/fuc"
+// Files are referenced by absolute URL on the site's own domain, because Framer's
+// scripts pass these URLs to new URL() without a base.
+const SITE = new URL(ORIGIN).origin
 
 const TEXT_EXT = /\.(mjs|js|json|css|svg|txt|html|xml)$/i
 
@@ -45,19 +48,25 @@ function collectFromText(text, baseUrl) {
         if (u && new URL(u).pathname.length > 1) found.add(u)
     }
     if (baseUrl && baseUrl.startsWith(CDN)) {
-        const rel = /["'\x60](\.{1,2}\/[^"'\x60\s]+?\.(?:mjs|js|json|css|wasm))["'\x60]/g
+        const rel = /["'\x60](\.{1,2}\/[^"'\x60\s]+?\.(?:mjs|js|json|css|wasm|framercms))["'\x60]/g
         for (const m of text.matchAll(rel)) {
             const u = clean(new URL(m[1], baseUrl).toString())
             if (u) found.add(u)
         }
+    }
+    // new URL("./file", "https://framerusercontent.com/modules/.../x.js") (CMS data)
+    const withBase = /new URL\(\s*["'\x60]([^"'\x60]+)["'\x60]\s*,\s*["'\x60](https:\/\/framerusercontent\.com\/[^"'\x60]+)["'\x60]/g
+    for (const m of text.matchAll(withBase)) {
+        const u = clean(new URL(m[1], m[2]).toString())
+        if (u) found.add(u)
     }
     return found
 }
 
 function rewrite(text) {
     return text
-        .replaceAll("https://framerusercontent.com/", LOCAL + "/")
-        .replaceAll("https:\\/\\/framerusercontent.com\\/", "\\/fuc\\/")
+        .replaceAll("https://framerusercontent.com/", SITE + LOCAL + "/")
+        .replaceAll("https:\\/\\/framerusercontent.com\\/", SITE.replaceAll("/", "\\/") + "\\/fuc\\/")
 }
 
 function stripFramer(html) {
