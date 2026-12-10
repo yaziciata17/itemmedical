@@ -107,7 +107,7 @@
     
     <!-- End of bodyEnd -->
 <script>/*item-extra-cards*/(function(){
-var P=[{"slug": "guided-therapeutics", "name": "Guided Therapeutics", "desc": "Experts in biophotonic technology for early, non-invasive cancer detection, including the LuViva Advanced Cervical Scan.", "site": "https://www.guidedinc.com/", "main": "YuHGRhBBSDY", "after": "dysis-medical"}, {"slug": "nufabrx", "name": "Nufabrx", "desc": "Creators of HealthWear®, capsaicin-infused compression sleeves for targeted, opioid-free pain relief.", "site": "https://nufabrxglobal.com/", "main": "DwvMy68NfQk", "after": "arcuro-medical"}],T={slug:"dysis-medical",name:"DySIS Medical",desc:"Providers of high-resolution digital Smart Colposcopy systems for early detection of cervical lesions.",site:"https://www.dysismedical.com/",main:"j4hdT8UTNhs"};
+var P=[{"slug": "guided-therapeutics", "name": "Guided Therapeutics", "desc": "Experts in biophotonic technology for early, non-invasive cancer detection, including the LuViva Advanced Cervical Scan.", "site": "https://www.guidedinc.com/", "main": "YuHGRhBBSDY", "after": "dysis-medical", "menu": "Gynecology"}, {"slug": "nufabrx", "name": "Nufabrx", "desc": "Creators of HealthWear®, capsaicin-infused compression sleeves for targeted, opioid-free pain relief.", "site": "https://nufabrxglobal.com/", "main": "DwvMy68NfQk", "after": "arcuro-medical", "menu": "Orthopedics"}],T={slug:"dysis-medical",name:"DySIS Medical",desc:"Providers of high-resolution digital Smart Colposcopy systems for early detection of cervical lesions.",site:"https://www.dysismedical.com/",main:"j4hdT8UTNhs"};
 function itemOf(a,list){var e=a;while(e&&e.parentElement!==list)e=e.parentElement;return e;}
 function fix(c,p){
  var w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT),n;
@@ -119,7 +119,16 @@ function fix(c,p){
  c.setAttribute("data-extra-card",p.slug);
 }
 function run(){
+ P.forEach(function(p){
+  document.querySelectorAll('[data-framer-name="'+p.menu+' Product Grid"]').forEach(function(g){
+   if(g.querySelector('[data-extra-link="'+p.slug+'"]')||!g.firstElementChild)return;
+   var c=g.firstElementChild.cloneNode(true),a=c.querySelector("a");if(!a)return;
+   a.textContent=p.name;a.setAttribute("href","./products/"+p.slug);
+   c.setAttribute("data-framer-name",p.name+" Link Card");c.setAttribute("data-extra-link",p.slug);g.appendChild(c);
+  });
+ });
  document.querySelectorAll('a[href="./products/'+T.slug+'"]').forEach(function(a){
+  if(a.closest('[data-framer-name$="Product Grid"]'))return;
   var list=a.parentElement;while(list&&list.children.length<10)list=list.parentElement;if(!list)return;
   var tpl=itemOf(a,list);if(!tpl)return;
   P.forEach(function(p){
