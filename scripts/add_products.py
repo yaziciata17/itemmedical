@@ -6,7 +6,7 @@
 # Safe to run more than once.
 #
 #   python scripts/add_products.py site
-import glob, json, os, sys
+import glob, json, os, re, sys
 from bs4 import BeautifulSoup, Comment
 
 SITE_DIR = sys.argv[1] if len(sys.argv) > 1 else "site"
@@ -25,6 +25,7 @@ PRODUCTS = [
         "main": "YuHGRhBBSDY",
         "gallery": ["3Fvfw3C5leI", "2IzFHoohogg", "yc95qgR-Wcs"],
         "after": "dysis-medical",
+        "menu": "Gynecology",
     },
     {
         "slug": "nufabrx",
@@ -34,6 +35,7 @@ PRODUCTS = [
         "main": "DwvMy68NfQk",
         "gallery": ["Em90_tqZxtY", "e3CYN5LKaM4", "VOJBec3NQIg"],
         "after": "arcuro-medical",
+        "menu": "Orthopedics",
     },
 ]
 
@@ -114,7 +116,7 @@ CARD_SCRIPT_MARK = "/*item-extra-cards*/"
 
 
 def card_script():
-    data = [{k: p[k] for k in ("slug", "name", "desc", "site", "main", "after")} for p in PRODUCTS]
+    data = [{k: p[k] for k in ("slug", "name", "desc", "site", "main", "after", "menu")} for p in PRODUCTS]
     js = """<script>%s(function(){
 var P=%s,T={slug:%s,name:%s,desc:%s,site:%s,main:%s};
 function itemOf(a,list){var e=a;while(e&&e.parentElement!==list)e=e.parentElement;return e;}
@@ -128,7 +130,16 @@ function fix(c,p){
  c.setAttribute("data-extra-card",p.slug);
 }
 function run(){
+ P.forEach(function(p){
+  document.querySelectorAll('[data-framer-name="'+p.menu+' Product Grid"]').forEach(function(g){
+   if(g.querySelector('[data-extra-link="'+p.slug+'"]')||!g.firstElementChild)return;
+   var c=g.firstElementChild.cloneNode(true),a=c.querySelector("a");if(!a)return;
+   a.textContent=p.name;a.setAttribute("href","./products/"+p.slug);
+   c.setAttribute("data-framer-name",p.name+" Link Card");c.setAttribute("data-extra-link",p.slug);g.appendChild(c);
+  });
+ });
  document.querySelectorAll('a[href="./products/'+T.slug+'"]').forEach(function(a){
+  if(a.closest('[data-framer-name$="Product Grid"]'))return;
   var list=a.parentElement;while(list&&list.children.length<10)list=list.parentElement;if(!list)return;
   var tpl=itemOf(a,list);if(!tpl)return;
   P.forEach(function(p){
@@ -161,8 +172,9 @@ def main():
     idx = os.path.join(SITE_DIR, "index.html")
     s = open(idx, encoding="utf-8").read()
     s2 = rename_nufabrx(s)
-    if CARD_SCRIPT_MARK not in s2:
-        s2 = s2.replace("</body>", card_script() + "</body>")
+    # Replace an earlier version of the card script, if any.
+    s2 = re.sub(r"<script>" + re.escape(CARD_SCRIPT_MARK) + r".*?</script>", "", s2, flags=re.S)
+    s2 = s2.replace("</body>", card_script() + "</body>")
     if s2 != s:
         open(idx, "w", encoding="utf-8").write(s2)
         print("patched", idx)
