@@ -2,7 +2,63 @@
 <!-- Made in Framer · framer.com -->
 <!-- Published Dec 5, 2026, 11:20 AM UTC -->
 <html dir="ltr">
-<head><script>(()=>{const of=window.fetch,c={};window.fetch=function(i,o){try{const u=new URL(typeof i==="string"?i:(i&&i.url)||String(i),location.href);const r=u.searchParams.get("range");if(r&&u.pathname.endsWith(".framercms")){u.search="";const k=u.href;return(c[k]||(c[k]=of(k).then(x=>{if(!x.ok)throw Error("HTTP "+x.status);return x.arrayBuffer()}))).then(b=>{const a=new Uint8Array(b),p=r.split(",").map(s=>s.split("-").map(Number));let n=0;for(const[f,e]of p)n+=e-f+1;const out=new Uint8Array(n);let d=0;for(const[f,e]of p){out.set(a.subarray(f,e+1),d);d+=e-f+1}return new Response(out,{status:200})})}}catch(e){}return of.apply(this,arguments)}})()</script>
+<head><!-- ITEM-ANALYTICS START -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function(){
+  var c = null;
+  try { c = localStorage.getItem("item_consent"); } catch (e) {}
+  var g = c === "granted" ? "granted" : "denied";
+  gtag("consent", "default", {
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    analytics_storage: g, wait_for_update: 500
+  });
+})();
+gtag("js", new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBRDJS3L"></script>
+<style>
+#item-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483647;max-width:440px;
+  background:#fff;color:#1a1f36;border:1px solid rgba(0,0,0,.08);border-radius:14px;
+  box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 18px;
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+#item-consent p{margin:0 0 12px}
+#item-consent .b{display:flex;gap:8px;justify-content:flex-end}
+#item-consent button{cursor:pointer;border-radius:9px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid #1a1f36}
+#item-consent .a{background:#1a1f36;color:#fff}
+#item-consent .d{background:#fff;color:#1a1f36}
+</style>
+<script>
+(function(){
+  function set(v){
+    try { localStorage.setItem("item_consent", v); } catch (e) {}
+    gtag("consent", "update", { analytics_storage: v });
+  }
+  function show(){
+    if (document.getElementById("item-consent")) return;
+    var d = document.createElement("div");
+    d.id = "item-consent";
+    d.setAttribute("role", "dialog");
+    d.setAttribute("aria-label", "Cookie consent");
+    d.innerHTML = '<p>We use analytics cookies to understand how visitors use this site. ' +
+      'No advertising cookies are used.</p>' +
+      '<div class="b"><button class="d" type="button">Decline</button>' +
+      '<button class="a" type="button">Accept</button></div>';
+    d.querySelector(".a").onclick = function(){ set("granted"); d.remove(); };
+    d.querySelector(".d").onclick = function(){ set("denied"); d.remove(); };
+    document.body.appendChild(d);
+  }
+  window.itemCookieSettings = show;
+  var c = null;
+  try { c = localStorage.getItem("item_consent"); } catch (e) {}
+  if (c !== "granted" && c !== "denied") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show);
+    else show();
+  }
+})();
+</script>
+<!-- ITEM-ANALYTICS END --><script>(()=>{const of=window.fetch,c={};window.fetch=function(i,o){try{const u=new URL(typeof i==="string"?i:(i&&i.url)||String(i),location.href);const r=u.searchParams.get("range");if(r&&u.pathname.endsWith(".framercms")){u.search="";const k=u.href;return(c[k]||(c[k]=of(k).then(x=>{if(!x.ok)throw Error("HTTP "+x.status);return x.arrayBuffer()}))).then(b=>{const a=new Uint8Array(b),p=r.split(",").map(s=>s.split("-").map(Number));let n=0;for(const[f,e]of p)n+=e-f+1;const out=new Uint8Array(n);let d=0;for(const[f,e]of p){out.set(a.subarray(f,e+1),d);d+=e-f+1}return new Response(out,{status:200})})}}catch(e){}return of.apply(this,arguments)}})()</script>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
 	<meta name="generator" content="Framer c72a88b">
