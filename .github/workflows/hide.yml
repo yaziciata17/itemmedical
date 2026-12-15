@@ -1,0 +1,51 @@
+name: Hide products
+
+# Hides the products listed in scripts/hide_products.py (currently MeMed),
+# rebuilds the Turkish pages and sitemap, saves and publishes the site.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/hide_products.py", ".github/workflows/hide.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hide products
+        run: python3 scripts/hide_products.py site
+      - name: Rebuild Turkish pages and sitemap
+        run: python3 scripts/i18n/item_i18n.py site
+      - name: Hide products in rebuilt pages
+        run: python3 scripts/hide_products.py site
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A site
+          git commit -m "Hide products (MeMed)" || echo "No changes"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
