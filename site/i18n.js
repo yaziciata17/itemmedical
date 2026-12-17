@@ -6,8 +6,8 @@
   var bot = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|lighthouse|headless|prerender/i.test(navigator.userAgent);
   function store(v) {
     try {
-      if (v === undefined) return localStorage.getItem("site_lang");
-      localStorage.setItem("site_lang", v);
+      if (v === undefined) return localStorage.getItem("site_lang_v2");
+      localStorage.setItem("site_lang_v2", v);
     } catch (e) {}
     return null;
   }
@@ -21,9 +21,7 @@
     if (!bot) store("tr");
   } else {
     var s = bot ? null : store();
-    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
-    if (!bot && (s === "tr" || (!s && nav.indexOf("tr") === 0))) {
-      if (!s) store("tr");
+    if (!bot && s === "tr") {
       L.replace(trPath(path) + L.search + L.hash);
       return;
     }
