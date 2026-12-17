@@ -92,12 +92,13 @@ window.addEventListener("load",sch);
 JS = JS.replace('sec.id=i?"":"item-partners";', '')
 (SITE / "partners.js").write_text(JS, encoding="utf-8")
 
-TAG = '<script src="/partners.js" defer></script>'
+import hashlib
+TAG = '<script src="/partners.js?v=%s" defer></script>' % hashlib.md5(JS.encode("utf-8")).hexdigest()[:8]
 for f in [SITE / "index.html", SITE / "tr" / "index.html"]:
     if not f.exists():
         continue
     t = f.read_text(encoding="utf-8")
-    t2 = t.replace(TAG, "")
+    t2 = re.sub(r'<script src="/partners\.js[^"]*" defer></script>', "", t)
     t2 = t2.replace("</head>", TAG + "</head>", 1)
     if t2 != t:
         f.write_text(t2, encoding="utf-8")
