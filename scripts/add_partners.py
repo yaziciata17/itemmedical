@@ -60,7 +60,7 @@ CSS = """#item-partners{width:100%;box-sizing:border-box;padding:8px 20px 28px;d
 #item-partners span{font-size:14px;font-weight:500;color:rgb(15,34,56)}
 #item-partners .ip-g{margin-top:14px}
 #item-partners .ip-c{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px}
-#item-partners .ip-c b{font-size:14px;font-weight:500;color:rgb(15,34,56);background:#fff;border:1px solid rgba(15,76,129,.15);border-radius:999px;padding:7px 14px}"""
+#item-partners .ip-c b{font-size:17px;font-weight:700;color:rgb(15,34,56);background:#fff;border:1px solid rgba(15,76,129,.15);border-radius:999px;padding:8px 17px}"""
 
 cards = "".join(
     '<a href="%s" target="_blank" rel="noopener"><img alt="%s" src="/partners/%s.png"><span>%s</span></a>'
